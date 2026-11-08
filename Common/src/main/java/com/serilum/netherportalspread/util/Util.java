@@ -14,6 +14,7 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -55,6 +56,10 @@ public class Util {
 
 	public static void loadSpreadBlocks(Level level) throws IOException {
 		Registry<Block> blockRegistry = level.registryAccess().lookupOrThrow(Registries.BLOCK);
+
+		convertInto.clear();
+		convertBlocks.clear();
+		convertedBlocks.clear();
 
 		String dirPath = DataFunctions.getConfigDirectory() + File.separator + "netherportalspread";
 		File dir = new File(dirPath);
@@ -155,6 +160,87 @@ public class Util {
 
 			loadSpreadBlocks(level);
 		}
+	}
+
+	public static String readSpreadSettings() {
+		String spreadSettings;
+		try {
+			spreadSettings = Files.readString(Paths.get(getSpreadSettingsPath()));
+		}
+		catch (IOException ignored) {
+			return "";
+		}
+
+		List<String> mapLines = new ArrayList<>();
+		for (String line : spreadSettings.replace("\n", "").replace("\r", "").replace(" ", "").split(",")) {
+			String[] lineSplit = line.split(";");
+			if (lineSplit.length == 2) {
+				mapLines.add(getFullBlockId(lineSplit[0]) + ";" + getWeightedBlockIds(lineSplit[1]));
+			}
+		}
+		return String.join("\n", mapLines);
+	}
+
+	public static void writeSpreadSettings(MinecraftServer server, String mapText) {
+		List<String> spreadSettingsLines = new ArrayList<>();
+		for (String mapLine : mapText.split("\\R")) {
+			String[] mapLineSplit = mapLine.strip().split(";");
+			if (mapLineSplit.length == 2 && !mapLineSplit[1].isBlank()) {
+				spreadSettingsLines.add(mapLineSplit[0] + "; [" + getSpreadSettingsBlocks(mapLineSplit[1]) + "],");
+			}
+		}
+
+		try {
+			PrintWriter writer = new PrintWriter(getSpreadSettingsPath(), StandardCharsets.UTF_8);
+			for (String line : spreadSettingsLines) {
+				writer.println(line);
+			}
+			writer.close();
+		}
+		catch (IOException ignored) {
+			Constants.logger.warn("[" + Reference.NAME + "] Unable to write the spread settings file.");
+			return;
+		}
+
+		Variables.processedSpreadBlockLoad = false;
+		if (server != null) {
+			attemptSpreadBlockProcess(server.overworld());
+		}
+	}
+
+	private static String getSpreadSettingsPath() {
+		return DataFunctions.getConfigDirectory() + File.separator + "netherportalspread" + File.separator + "spreadsettings.txt";
+	}
+
+	private static String getFullBlockId(String blockId) {
+		if (blockId.contains(":")) {
+			return blockId;
+		}
+		return "minecraft:" + blockId;
+	}
+
+	private static String getWeightedBlockIds(String toBlocks) {
+		List<String> weightedBlockIds = new ArrayList<>();
+		for (String toBlockEntry : toBlocks.replace("[", "").replace("]", "").split("\\+")) {
+			String[] toBlockEntrySplit = toBlockEntry.split(">");
+			if (toBlockEntrySplit.length == 2) {
+				weightedBlockIds.add(getFullBlockId(toBlockEntrySplit[0]) + "=" + toBlockEntrySplit[1]);
+			}
+		}
+		return String.join(",", weightedBlockIds);
+	}
+
+	private static String getSpreadSettingsBlocks(String weightedBlockIds) {
+		List<String> spreadSettingsBlocks = new ArrayList<>();
+		for (String weightedBlockId : weightedBlockIds.split(",")) {
+			String[] weightedBlockIdSplit = weightedBlockId.strip().split("=");
+			String weight = "1";
+			if (weightedBlockIdSplit.length == 2) {
+				weight = weightedBlockIdSplit[1].strip();
+			}
+			spreadSettingsBlocks.add(weightedBlockIdSplit[0].strip() + ">" + weight);
+		}
+		return String.join(" + ", spreadSettingsBlocks);
 	}
 
 	private static Block getPreventSpreadBlock(Level level) {
