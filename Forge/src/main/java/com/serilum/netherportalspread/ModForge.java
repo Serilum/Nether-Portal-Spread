@@ -1,7 +1,7 @@
 package com.serilum.netherportalspread;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.netherportalspread.forge.config.IntegrateForgeConfig;
 import com.serilum.netherportalspread.forge.events.ForgeSpreadEvent;
 import com.serilum.netherportalspread.util.Reference;

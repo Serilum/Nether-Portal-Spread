@@ -1,7 +1,7 @@
 package com.serilum.netherportalspread;
 
-import com.natamus.collective.config.DuskConfigCustomFile;
-import com.natamus.collective.globalcallbacks.ConfigCallback;
+import com.serilum.collective.config.DuskConfigCustomFile;
+import com.serilum.collective.globalcallbacks.ConfigCallback;
 import com.serilum.netherportalspread.config.ConfigHandler;
 import com.serilum.netherportalspread.util.Reference;
 import com.serilum.netherportalspread.util.Util;

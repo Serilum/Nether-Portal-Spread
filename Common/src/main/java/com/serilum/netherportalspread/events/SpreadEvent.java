@@ -1,7 +1,7 @@
 package com.serilum.netherportalspread.events;
 
-import com.natamus.collective.functions.HashMapFunctions;
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.HashMapFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.netherportalspread.config.ConfigHandler;
 import com.serilum.netherportalspread.util.Util;
 import net.minecraft.core.BlockPos;

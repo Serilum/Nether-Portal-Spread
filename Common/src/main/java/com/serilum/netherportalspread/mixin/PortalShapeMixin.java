@@ -1,6 +1,6 @@
 package com.serilum.netherportalspread.mixin;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.netherportalspread.events.SpreadEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelAccessor;

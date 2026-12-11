@@ -1,7 +1,7 @@
 package com.serilum.netherportalspread.util;
 
-import com.natamus.collective.functions.*;
-import com.natamus.collective.objects.RandomCollection;
+import com.serilum.collective.functions.*;
+import com.serilum.collective.objects.RandomCollection;
 import com.serilum.netherportalspread.config.ConfigHandler;
 import com.serilum.netherportalspread.data.Constants;
 import com.serilum.netherportalspread.data.Variables;
