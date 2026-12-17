@@ -38,7 +38,16 @@ public class DefaultConfigs {
 		config.add("birch_log; [warped_stem>1],");
 		config.add("jungle_log; [warped_stem>1],");
 		config.add("acacia_log; [crimson_stem>1],");
-		config.add("dark_oak_log; [warped_stem>1],");		
+		config.add("dark_oak_log; [warped_stem>1],");
+
+		config.add("terrain_slabs:terrain_stone_slab; [terrain_slabs:netherrack_slab>1],");
+		config.add("terrain_slabs:grass_slab; [terrain_slabs:crimson_nylium_slab>1],");
+		config.add("terrain_slabs:dirt_slab; [terrain_slabs:netherrack_slab>1],");
+		config.add("terrain_slabs:coarse_slab; [terrain_slabs:soul_soil_slab>1],");
+		config.add("terrain_slabs:sand_slab; [terrain_slabs:soul_sand_slab>1 + terrain_slabs:soul_soil_slab>1],");
+		config.add("terrain_slabs:red_sand_slab; [terrain_slabs:soul_soil_slab>1 + terrain_slabs:soul_sand_slab>1],");
+		config.add("terrain_slabs:terrain_sandstone_slab; [terrain_slabs:terrain_blackstone_slab>1],");
+		config.add("terrain_slabs:gravel_slab; [terrain_slabs:soul_soil_slab>1],");		
 		
 		return config;
 	}
