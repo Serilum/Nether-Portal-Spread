@@ -2,6 +2,7 @@ package com.serilum.netherportalspread.util;
 
 import com.natamus.collective.functions.*;
 import com.natamus.collective.objects.RandomCollection;
+import com.natamus.collective.services.Services;
 import com.serilum.netherportalspread.config.ConfigHandler;
 import com.serilum.netherportalspread.data.Constants;
 import com.serilum.netherportalspread.data.Variables;
@@ -90,7 +91,9 @@ public class Util {
 				}
 				ResourceLocation fromBlockIdentifier = ResourceLocation.parse(fromBlockString);
 				if (!blockRegistry.keySet().contains(fromBlockIdentifier)) {
-					Constants.logger.warn("[" + Reference.NAME + "] Unable to find from-block '" + fromBlockString + "' in the block registry. Ignoring it.");
+					if (isFromLoadedMod(fromBlockIdentifier)) {
+						Constants.logger.warn("[" + Reference.NAME + "] Unable to find from-block '" + fromBlockString + "' in the block registry. Ignoring it.");
+					}
 					continue;
 				}
 				Block fromBlock = blockRegistry.get(fromBlockIdentifier);
@@ -206,6 +209,15 @@ public class Util {
 
 	private static String getSpreadSettingsPath() {
 		return DataFunctions.getConfigDirectory() + File.separator + "netherportalspread" + File.separator + "spreadsettings.txt";
+	}
+
+	private static boolean isFromLoadedMod(ResourceLocation blockIdentifier) {
+		String namespace = blockIdentifier.getNamespace();
+		if (namespace.equals("minecraft")) {
+			return true;
+		}
+
+		return Services.MODLOADER.isModLoaded(namespace);
 	}
 
 	private static String getFullBlockId(String blockId) {
